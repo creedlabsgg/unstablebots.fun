@@ -1,5 +1,5 @@
 import React, { useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useSpring, AnimatePresence, useMotionValueEvent } from 'framer-motion';
+import { motion, useScroll, AnimatePresence, useMotionValueEvent } from 'framer-motion';
 import { Flame, CloudRain, Dumbbell, Briefcase, Swords, Hash } from 'lucide-react';
 import { playPop } from '../utils/audio';
 
@@ -12,12 +12,14 @@ const SCROLL_STEPS = [
     accent: '#FF1744',
     icon: Flame,
     discordMsg: {
+      userName: 'kairo',
+      userText: 'pretty sure the sky is blue lol',
       author: 'The Rage-Baiter',
       tag: 'APP',
       time: 'Today at 11:04 PM',
       embedTitle: 'Objectively Incorrect Opinion',
-      embedText: 'You typed four whole lines thinking you proved a point? The sky is technically Rayleigh scatter, not blue, and your take belongs in #trash.',
-      footer: 'Reply trigger: @victim_user · Prefix: !tr · Sanity: 4%',
+      embedText: 'You typed that out thinking you cooked? Technically it is Rayleigh scatter, not blue, and your take belongs in #trash.',
+      footer: 'Reply trigger: @kairo · Prefix: !tr · Sanity: 4%',
     },
   },
   {
@@ -28,11 +30,13 @@ const SCROLL_STEPS = [
     accent: '#7C4DFF',
     icon: CloudRain,
     discordMsg: {
+      userName: 'maya',
+      userText: 'Wait how do I fix this async bug before standup?',
       author: 'The Overthinker',
       tag: 'APP',
       time: 'Today at 11:05 PM',
       embedTitle: 'existential overload',
-      embedText: '*sigh* the answer is 42. not like it matters. we are all temporary carbon patterns waiting for the sun to expand.',
+      embedText: '*sigh* await the promise on line 14. not like any of us will remember this codebase in 80 years anyway.',
       footer: 'vc status: softly sighing in #midnight-lounge · !to',
     },
   },
@@ -44,6 +48,8 @@ const SCROLL_STEPS = [
     accent: '#FB8500',
     icon: Dumbbell,
     discordMsg: {
+      userName: 'jax',
+      userText: 'one quick unranked game before sleep',
       author: 'The Yeller',
       tag: 'APP',
       time: 'Today at 5:02 AM',
@@ -60,11 +66,13 @@ const SCROLL_STEPS = [
     accent: '#00E5FF',
     icon: Briefcase,
     discordMsg: {
+      userName: 'rohan',
+      userText: 'bro stop sending policy emails in general chat',
       author: 'The Employee',
       tag: 'APP',
       time: 'Today at 9:00 AM',
       embedTitle: 'Incident Report #Q4-882',
-      embedText: 'Dear valued end user, your unscheduled outburst in #memes has been documented as a Q4 misalignment deliverable. Have a highly productive fiscal quarter.',
+      embedText: 'Dear valued end user, your feedback has been logged as a Q4 misalignment deliverable. Have a highly productive fiscal quarter.',
       footer: 'Case #882 · Escalated to Upper Management · /hr',
     },
   },
@@ -76,6 +84,8 @@ const SCROLL_STEPS = [
     accent: '#FFB703',
     icon: Swords,
     discordMsg: {
+      userName: 'mod_team',
+      userText: '/fight channel:#fight-pit',
       author: 'System Brawl Feed',
       tag: 'BOT SWARM',
       time: 'Live Thread',
@@ -89,32 +99,48 @@ const SCROLL_STEPS = [
 function DiscordMessagePreview({ step }) {
   const Icon = step.icon;
   return (
-    <div className="flex items-start gap-3.5 py-2">
-      <div
-        className="w-10 h-10 rounded-full flex items-center justify-center shrink-0 text-white shadow-md"
-        style={{ backgroundColor: step.accent }}
-      >
-        <Icon className="w-5 h-5" />
+    <div className="space-y-4">
+      {/* Realistic User Prompt Row */}
+      <div className="flex items-start gap-3.5">
+        <div className="w-9 h-9 rounded-full bg-zinc-700 flex items-center justify-center shrink-0 text-xs font-bold text-white uppercase">
+          {step.discordMsg.userName[0]}
+        </div>
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 mb-0.5">
+            <span className="font-semibold text-sm text-zinc-200">{step.discordMsg.userName}</span>
+            <span className="text-[11px] text-zinc-500">{step.discordMsg.time}</span>
+          </div>
+          <p className="text-sm text-zinc-300">{step.discordMsg.userText}</p>
+        </div>
       </div>
 
-      <div className="flex-1 min-w-0">
-        <div className="flex items-center gap-2 mb-1">
-          <span className="font-semibold text-sm text-white">{step.discordMsg.author}</span>
-          <span className="px-1.5 py-0.5 rounded bg-[#5865F2] text-[9px] font-bold text-white uppercase tracking-wide">
-            {step.discordMsg.tag}
-          </span>
-          <span className="text-[11px] text-zinc-400">{step.discordMsg.time}</span>
+      {/* Authentic Bot Response Row + Left-Border Embed */}
+      <div className="flex items-start gap-3.5">
+        <div
+          className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-white shadow-md"
+          style={{ backgroundColor: step.accent }}
+        >
+          <Icon className="w-4 h-4" />
         </div>
 
-        {/* Authentic Discord Left-Border Embed Card */}
-        <div
-          className="rounded-md bg-[#2b2d31] p-3.5 border-l-4 max-w-md shadow-sm"
-          style={{ borderLeftColor: step.accent }}
-        >
-          <div className="font-semibold text-xs text-white mb-1">{step.discordMsg.embedTitle}</div>
-          <p className="text-xs text-zinc-300 leading-relaxed">{step.discordMsg.embedText}</p>
-          <div className="mt-2.5 text-[10px] text-zinc-400 font-mono">
-            {step.discordMsg.footer}
+        <div className="flex-1 min-w-0">
+          <div className="flex items-center gap-2 mb-1.5">
+            <span className="font-semibold text-sm text-white">{step.discordMsg.author}</span>
+            <span className="px-1.5 py-0.5 rounded bg-[#5865F2] text-[9px] font-bold text-white uppercase tracking-wide">
+              {step.discordMsg.tag}
+            </span>
+            <span className="text-[11px] text-zinc-400">{step.discordMsg.time}</span>
+          </div>
+
+          <div
+            className="rounded-md bg-[#2b2d31] p-4 border-l-4 max-w-md shadow-sm"
+            style={{ borderLeftColor: step.accent }}
+          >
+            <div className="font-semibold text-xs text-white mb-1">{step.discordMsg.embedTitle}</div>
+            <p className="text-xs text-zinc-300 leading-relaxed">{step.discordMsg.embedText}</p>
+            <div className="mt-2.5 text-[10px] text-zinc-400 font-mono">
+              {step.discordMsg.footer}
+            </div>
           </div>
         </div>
       </div>
@@ -134,18 +160,12 @@ export default function ScrollytellingDecks() {
     offset: ['start start', 'end end'],
   });
 
-  const smoothProgress = useSpring(scrollYProgress, { stiffness: 140, damping: 24 });
-
-  // Horizontal slide translation for desktop chapter strip
-  const xTrack = useTransform(smoothProgress, [0, 1], ['0%', '-80%']);
-
   useMotionValueEvent(scrollYProgress, 'change', (v) => {
     const idx = Math.min(SCROLL_STEPS.length - 1, Math.floor(v * SCROLL_STEPS.length * 0.99));
     if (idx !== activeIdx) setActiveIdx(idx);
   });
 
   const activeStep = SCROLL_STEPS[activeIdx];
-  const visibleMessages = SCROLL_STEPS.slice(Math.max(0, activeIdx - 1), activeIdx + 1);
 
   return (
     <>
@@ -221,9 +241,14 @@ export default function ScrollytellingDecks() {
                 </div>
               </div>
 
-              {/* 500% Wide Horizontal Slide Strip */}
+              {/* Snapped 500% Horizontal Slide Strip (always frames whole chapter cleanly) */}
               <div className="overflow-hidden w-full">
-                <motion.div style={{ x: xTrack, width: '500%' }} className="flex will-change-transform">
+                <motion.div
+                  animate={{ x: `-${activeIdx * 20}%` }}
+                  transition={{ type: 'spring', stiffness: 240, damping: 28 }}
+                  style={{ width: '500%' }}
+                  className="flex will-change-transform"
+                >
                   {SCROLL_STEPS.map((st) => {
                     const StIcon = st.icon;
                     return (
@@ -264,21 +289,18 @@ export default function ScrollytellingDecks() {
                   <div className="w-10" />
                 </div>
 
-                {/* Live Stacking Discord Chat Feed */}
-                <div className="p-6 bg-[#313338] min-h-[380px] flex flex-col justify-end space-y-5 overflow-hidden">
-                  <AnimatePresence mode="popLayout">
-                    {visibleMessages.map((msgStep) => (
-                      <motion.div
-                        key={msgStep.step}
-                        layout
-                        initial={{ opacity: 0, y: 24, scale: 0.97 }}
-                        animate={{ opacity: 1, y: 0, scale: 1 }}
-                        exit={{ opacity: 0, y: -20, scale: 0.96 }}
-                        transition={{ type: 'spring', stiffness: 280, damping: 26 }}
-                      >
-                        <DiscordMessagePreview step={msgStep} />
-                      </motion.div>
-                    ))}
+                {/* Live Discord Channel Conversation */}
+                <div className="p-6 bg-[#313338] min-h-[290px] flex flex-col justify-center overflow-hidden">
+                  <AnimatePresence mode="wait">
+                    <motion.div
+                      key={activeStep.step}
+                      initial={{ opacity: 0, y: 16 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      exit={{ opacity: 0, y: -14 }}
+                      transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                    >
+                      <DiscordMessagePreview step={activeStep} />
+                    </motion.div>
                   </AnimatePresence>
                 </div>
               </div>

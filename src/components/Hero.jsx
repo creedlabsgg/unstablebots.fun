@@ -47,9 +47,9 @@ function MorphFlipWord({ word, color }) {
                   filter: 'blur(0px)',
                   transition: {
                     type: 'spring',
-                    stiffness: 260,
-                    damping: 22,
-                    delay: idx * 0.025,
+                    stiffness: 340,
+                    damping: 26,
+                    delay: idx * 0.014,
                   },
                 },
                 exit: {
