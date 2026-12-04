@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Terminal, Search, Copy, Check } from 'lucide-react';
+import { Search, Copy, Check } from 'lucide-react';
 import { BOTS, COMMANDS_LIST } from '../data/bots';
 import { playPop } from '../utils/audio';
 
@@ -26,15 +26,14 @@ export default function CommandsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-transparent pt-16 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-transparent pt-28 pb-24 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.28em] text-[#00E5FF] font-bold mb-3">
-            <Terminal className="w-4 h-4" />
-            <span>PREFIX & SLASH CODEX</span>
-          </div>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12 pt-10">
+          <span className="text-sm font-medium text-[#FFB703] block mb-2">
+            Prefix &amp; Slash Manual
+          </span>
           <h1 className="font-unbounded font-black text-4xl sm:text-6xl text-white mb-4">
-            Command <span className="text-unstable-gradient">Manual</span>
+            Command <span className="font-light text-zinc-400">Manual</span>
           </h1>
           <p className="font-outfit text-zinc-400 text-base sm:text-lg max-w-xl mx-auto">
             Every command to summon roasts, start 4-bot brawls, log HR tickets, or measure server sanity.
@@ -49,7 +48,7 @@ export default function CommandsPage() {
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search !pe, /fight, /target..."
+              placeholder="Search !tr, !to, /bait, /fight..."
               className="w-full bg-[#050507] border border-white/10 rounded-xl pl-11 pr-4 py-3 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-[#00E5FF]"
             />
           </div>

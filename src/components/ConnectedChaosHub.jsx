@@ -16,7 +16,7 @@ export default function ConnectedChaosHub() {
       name: '#general Chat',
       role: 'Text Channels',
       action: '24/7 Unhinged Banter',
-      desc: 'Mention any bot or use prefixes (!pe, !lc, !ht, !si) to spark instant arguments in text channels.',
+      desc: 'Mention any bot or use prefixes (!tr, !to, !ty, !te) to spark instant arguments in text channels.',
       color: '#FF1744',
       icon: Hash,
       status: 'ROASTING LIVE',
@@ -59,7 +59,7 @@ export default function ConnectedChaosHub() {
       id: 'target',
       name: 'Target Lock',
       role: 'Mod Entertainment',
-      action: '/target @friend Precision',
+      action: '/bait @friend Precision',
       desc: 'Assign The Rage-Baiter or The Yeller to follow a specific friend whenever they send a message.',
       color: '#FF1744',
       icon: ShieldAlert,
@@ -119,16 +119,16 @@ export default function ConnectedChaosHub() {
     <section className="py-24 sm:py-28 relative bg-[#000000] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="mb-14 text-center max-w-3xl mx-auto">
-          <h2 className="text-3xl sm:text-5xl font-bold mb-5 font-unbounded text-white">
-            Know Discord? UnstableBots <span className="text-zinc-500">breaks</span> it.
+          <h2 className="text-3xl sm:text-5xl font-black mb-5 font-unbounded text-white">
+            Know Discord? UnstableBots <span className="font-light text-zinc-500">breaks</span> it.
           </h2>
           <p className="text-base sm:text-xl text-zinc-400 max-w-2xl mx-auto leading-relaxed font-outfit">
-            Hover any channel or module below to inspect how our 4 unstable personalities wire into your server.
+            Hover any module below to inspect how all four unstable personalities wire into your channels.
           </p>
         </div>
 
         <div className="mx-auto max-w-5xl">
-          <div className="relative flex h-fit w-full flex-col items-center justify-center overflow-hidden rounded-[2.5rem] border border-zinc-800 bg-[#040406] p-8 sm:p-14 md:p-20 shadow-[0_20px_80px_rgba(0,0,0,0.95)]">
+          <div className="relative flex h-fit w-full flex-col items-center justify-center overflow-hidden rounded-[2.5rem] border border-white/[0.06] bg-[#08080b] p-8 sm:p-14 md:p-20 shadow-[0_25px_80px_rgba(0,0,0,0.95)]">
             {/* Dot Grid */}
             <div className="absolute inset-0 z-0 opacity-15 pointer-events-none">
               <div

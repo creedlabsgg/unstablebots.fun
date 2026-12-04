@@ -122,15 +122,12 @@ export default function CompleteCoverageMarquee() {
 
   return (
     <section className="py-24 sm:py-28 bg-[#000000] overflow-hidden relative">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center mb-12 sm:mb-16">
-        <span className="font-mono text-xs uppercase tracking-[0.28em] text-[#FF9100] font-bold mb-3 block">
-          QUARK-SPEED PERSONALITIES
-        </span>
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 text-center mb-14">
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white mb-5 font-unbounded">
-          Complete <span className="text-zinc-500">chaos coverage</span>.
+          Complete <span className="font-light text-zinc-500">chaos coverage.</span>
         </h2>
         <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed font-outfit">
-          From ruthless comebacks to corporate HR gaslighting — every corner of your Discord server gets a personality upgrade.
+          From contrarian arguments to passive-aggressive HR tickets — every channel in your Discord server gets a distinct personality.
         </p>
       </div>
 

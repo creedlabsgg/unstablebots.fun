@@ -56,7 +56,10 @@ function ProofCard({ item }) {
         <div className="flex-grow mb-5">
           <p className="text-zinc-300 text-sm leading-relaxed">
             &ldquo;{item.quoteLeading}{' '}
-            <span className="font-bold" style={{ color: item.botColor }}>
+            <span
+              className="px-1.5 py-0.5 rounded font-medium text-white"
+              style={{ backgroundColor: `${item.botColor}28` }}
+            >
               {item.highlight}
             </span>{' '}
             {item.quoteTrailing}&rdquo;
@@ -92,14 +95,11 @@ export default function CommunityProofGrid() {
   return (
     <section className="py-24 sm:py-28 overflow-hidden bg-[#000000] relative">
       <div className="max-w-7xl mx-auto px-6 mb-14 text-center relative z-10">
-        <span className="font-mono text-xs uppercase tracking-[0.28em] text-[#7C4DFF] font-bold mb-3 block">
-          COMMUNITY CHAOS WALL
-        </span>
         <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black mb-5 font-unbounded text-white">
-          Trusted by <span className="text-zinc-500">unhinged</span> servers.
+          Trusted by <span className="font-light text-zinc-500">chaotic</span> servers.
         </h2>
         <p className="text-base sm:text-lg text-zinc-400 max-w-2xl mx-auto leading-relaxed font-outfit">
-          From late-night gaming VCs to 200k-member meme empires, see what happens when Discord servers stop inviting polite bots.
+          From late-night voice lounges to 200k-member meme empires, see what happens when servers stop inviting polite bots.
         </p>
       </div>
 

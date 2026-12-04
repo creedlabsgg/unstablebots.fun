@@ -1,16 +1,15 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Shield, Scale } from 'lucide-react';
+import { Shield } from 'lucide-react';
 
 export default function LegalPage() {
   return (
-    <div className="min-h-screen bg-transparent pt-16 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-transparent pt-28 pb-24 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto space-y-8">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#00E5FF] font-bold uppercase tracking-widest mb-3">
-            <Scale className="w-4 h-4" />
-            <span>THE EMPLOYEE HR COMPLIANCE</span>
-          </div>
+          <span className="text-sm font-medium text-[#00E5FF] block mb-2">
+            The Employee Compliance Desk
+          </span>
           <h1 className="font-unbounded font-black text-4xl sm:text-5xl text-white mb-3">
             Terms of Chaos &amp; Privacy
           </h1>

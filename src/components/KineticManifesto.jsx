@@ -37,9 +37,6 @@ function ScrollyWord({ word, index, total, progress, isAccent, accentColor, glow
   );
 }
 
-/**
- * KineticManifesto — Quark.bot & creedcybersec.in Sticky Scroll-To-Reveal Manifesto
- */
 export default function KineticManifesto() {
   const containerRef = useRef(null);
 
@@ -76,19 +73,19 @@ export default function KineticManifesto() {
   ];
 
   const allWords = phrases.flatMap((p) => p.words);
+  const progressHeight = useTransform(scrollYProgress, [0, 1], ['0%', '100%']);
 
   return (
-    <section ref={containerRef} className="relative h-[220vh] bg-transparent">
-      <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-between overflow-hidden px-4 sm:px-6 pt-28 sm:pt-32 pb-8 sm:pb-10 select-none">
+    <section ref={containerRef} className="relative h-[200vh] bg-transparent">
+      <div className="sticky top-0 h-screen w-full flex flex-col items-center justify-between overflow-hidden px-4 sm:px-6 pt-28 pb-10 select-none">
         {/* Radial Aura */}
         <div className="absolute inset-0 pointer-events-none -z-10 overflow-hidden">
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[680px] h-[520px] sm:h-[680px] rounded-full blur-[150px] opacity-20 bg-gradient-to-tr from-[#FF1744]/25 via-[#FF9100]/20 to-[#7C4DFF]/25" />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[520px] sm:w-[680px] h-[520px] sm:h-[680px] rounded-full blur-[150px] opacity-20 bg-gradient-to-tr from-[#FF1744]/25 via-[#FFB703]/20 to-[#7C4DFF]/25" />
         </div>
 
-        {/* Clean Monospace Eyebrow (NO PILL) */}
-        <div className="font-mono text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#FF1744] font-bold shrink-0">
+        <span className="text-xs font-medium text-zinc-500">
           Sanity: 14% · Personality: 100%
-        </div>
+        </span>
 
         {/* Center Word-by-Word Scroll Reveal */}
         <div className="my-auto w-full max-w-5xl flex flex-col items-center justify-center text-center">
@@ -118,13 +115,13 @@ export default function KineticManifesto() {
           </h2>
         </div>
 
-        {/* Exact creedcybersec.in Scroll To Reveal Cue */}
-        <div className="flex flex-col items-center gap-2 pointer-events-none opacity-75 shrink-0">
-          <span className="font-mono text-[10px] tracking-[0.25em] text-zinc-500 uppercase">
-            Scroll to reveal
-          </span>
-          <div className="w-1 h-5 rounded-full bg-zinc-800 overflow-hidden">
-            <div className="w-full h-1/2 bg-[#FF1744] rounded-full animate-bounce" />
+        {/* Hairline Scroll Track */}
+        <div className="flex flex-col items-center gap-2 pointer-events-none opacity-65 shrink-0">
+          <div className="w-px h-8 bg-white/10 relative overflow-hidden">
+            <motion.div
+              style={{ height: progressHeight }}
+              className="w-full bg-[#FFB703] top-0 left-0"
+            />
           </div>
         </div>
       </div>

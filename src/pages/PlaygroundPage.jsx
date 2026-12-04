@@ -8,7 +8,7 @@ export default function PlaygroundPage() {
   const { openInviteModal } = usePageTransition();
 
   return (
-    <div className="min-h-screen bg-transparent pt-16 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-transparent pt-28 pb-24 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -16,11 +16,11 @@ export default function PlaygroundPage() {
           transition={{ duration: 0.5 }}
           className="text-center mb-12"
         >
-          <div className="font-mono text-xs text-[#FF1744] tracking-[0.28em] uppercase font-bold mb-3">
-            INTERACTIVE CHAOS SIMULATOR
-          </div>
+          <span className="text-sm font-medium text-[#FFB703] block mb-2">
+            Interactive Simulator
+          </span>
           <h1 className="font-unbounded font-black text-4xl sm:text-6xl text-white mb-4">
-            4-Bot <span className="text-unstable-gradient">Fight Arena</span>
+            4-Bot <span className="font-light text-zinc-400">Fight Arena</span>
           </h1>
           <p className="font-outfit text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
             Test any bot in real time or drop a match in the room with <strong className="text-white">/fight</strong>. No Discord login required.

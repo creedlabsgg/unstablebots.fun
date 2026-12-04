@@ -35,7 +35,7 @@ function BotDossierCard({ bot, index, onInvite }) {
       className="scroll-mt-24"
     >
       <TiltCard auraColor={bot.aura} enableFloat={false}>
-        <div className="rounded-3xl border border-white/[0.1] bg-[#000000]/95 overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.95)] p-6 sm:p-9">
+          <div className="rounded-3xl border border-white/[0.07] bg-[#08080b] overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.95)] p-6 sm:p-9">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
             <div className="flex items-center gap-4">
               <div
@@ -164,7 +164,7 @@ export default function BotsPage() {
   const { openInviteModal } = usePageTransition();
 
   return (
-    <div className="min-h-screen bg-transparent pt-16 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-transparent pt-28 pb-24 px-4 sm:px-6">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
@@ -172,11 +172,11 @@ export default function BotsPage() {
           transition={{ duration: 0.6 }}
           className="text-center mb-14"
         >
-          <span className="font-mono text-xs text-[#FF1744] tracking-[0.28em] uppercase mb-3 block font-bold">
-            PERSONNEL DOSSIERS • THE ROSTER
+          <span className="text-sm font-medium text-[#FFB703] mb-2 block">
+            The Roster
           </span>
           <h1 className="font-unbounded font-black text-4xl sm:text-6xl text-white mb-4">
-            Meet The <span className="text-unstable-gradient">Bot Squad</span>
+            Meet The <span className="font-light text-zinc-400">Bot Squad</span>
           </h1>
           <p className="font-outfit text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
             Discord bots with emotional baggage. Inspect their exact system prompts, sanity levels, and sample roasts before unleashing them.

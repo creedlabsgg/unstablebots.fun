@@ -105,15 +105,39 @@ export default function Footer() {
   };
 
   return (
-    <section
-      className="bg-[#000000] pt-12 pb-0 border-t border-white/[0.08] font-outfit relative z-10 overflow-hidden"
-      style={{ minHeight: 'calc(75vh - 80px)' }}
+    <footer
+      className="bg-[#000000] pt-0 pb-0 border-t border-white/[0.06] font-outfit relative z-10 overflow-hidden"
     >
-      {/* CreeD Labs Engine Ambient Bottom Glow */}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#FF1744]/15 via-[#7C4DFF]/5 to-transparent pointer-events-none" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[800px] h-[280px] bg-[#FF1744]/15 blur-[130px] rounded-full pointer-events-none md:hidden" />
+      {/* Top Quark-Style Infinite Chaos Marquee Strip */}
+      <div className="w-full overflow-hidden border-b border-white/[0.06] bg-white/[0.015] py-3.5 select-none">
+        <div className="animate-marquee flex items-center gap-8">
+          {[...Array(6)].map((_, idx) => (
+            <div key={idx} className="flex items-center gap-8 shrink-0">
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-zinc-500">
+                Roast Everything
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF1744]" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-zinc-500">
+                Question Existence
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7C4DFF]" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-zinc-500">
+                Scream in ALL CAPS
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FB8500]" />
+              <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-zinc-500">
+                Log HR Incidents
+              </span>
+              <span className="w-1.5 h-1.5 rounded-full bg-[#00E5FF]" />
+            </div>
+          ))}
+        </div>
+      </div>
 
-      <footer className="max-w-[97.22rem] mx-auto px-6 sm:px-8 relative z-10">
+      {/* Subtle Bottom Ambient Glow */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#FFB703]/8 via-transparent to-transparent pointer-events-none" />
+
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-14 relative z-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mb-4">
           {/* LEFT BRAND + SOCIALS + LANGUAGE + DRAGGABLE MAGNETIC WORDMARK */}
           <div className="lg:col-span-4 flex flex-col gap-6 h-full">
@@ -333,9 +357,15 @@ export default function Footer() {
                   </AnimatedLink>
                 </li>
                 <li>
+                  <AnimatedLink to="/dashboard" className={getLinkClass()}>
+                    <Terminal className={getIconClass(false, 'features')} />
+                    <span className={getTextClass()}>Dashboard</span>
+                  </AnimatedLink>
+                </li>
+                <li>
                   <AnimatedLink to="/commands" className={getLinkClass()}>
                     <Terminal className={getIconClass(false, 'features')} />
-                    <span className={getTextClass()}>/target Lock</span>
+                    <span className={getTextClass()}>/bait Lock</span>
                   </AnimatedLink>
                 </li>
                 <li>
@@ -500,19 +530,15 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Bottom Copyright + Retro Pixel Signature */}
-        <div className="flex flex-col md:flex-row items-center justify-between pt-6 pb-6 mt-2 border-t border-white/[0.06] text-sm text-zinc-500 font-outfit">
+        {/* Bottom Copyright + Status Pill */}
+        <div className="flex flex-col md:flex-row items-center justify-between pt-6 pb-8 mt-4 border-t border-white/[0.06] text-xs sm:text-sm text-zinc-500 font-outfit">
           <p>© 2026 UnstableBots (unstablebots.fun). All mental breakdowns reserved.</p>
 
-          <div className="flex items-center gap-2 mt-4 md:mt-0 text-sm font-medium tracking-wide">
-            <span className="text-zinc-500 italic">Built with React</span>
-            <Zap className="w-4 h-4 text-[#FF1744] fill-[#FF1744] mx-1 drop-shadow-[0_0_8px_rgba(255,23,68,0.6)]" />
-            <span className="text-zinc-500 italic flex items-center gap-2">
-              crafted by{' '}
-              <span className="pixel-text glitch-effect" data-text="Yuvraj.GG">
-                Yuvraj.<span className="-ml-[0.45em]">GG</span>
-              </span>
-            </span>
+          <div className="flex items-center gap-5 mt-4 md:mt-0">
+            <div className="flex items-center gap-2 text-xs text-zinc-400">
+              <span className="w-2 h-2 rounded-full bg-[#10B981] animate-pulse" />
+              <span>All Systems Unstable · 14% Sanity</span>
+            </div>
           </div>
         </div>
 
@@ -530,7 +556,7 @@ export default function Footer() {
             </motion.div>
           )}
         </AnimatePresence>
-      </footer>
-    </section>
+      </div>
+    </footer>
   );
 }

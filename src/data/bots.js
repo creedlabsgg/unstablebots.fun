@@ -353,3 +353,45 @@ export const COMMANDS_LIST = [
   { cmd: '/fight', botId: 'public-enemy', category: 'Chaos', desc: 'Unleashes all 4 bots into #fight-channel to argue autonomously with each other.' },
   { cmd: '/sanity-check', botId: 'lost-cause', category: 'Utility', desc: 'Polls live bot mental stability metrics (typically hovers around 14%).' },
 ];
+
+export const DASHBOARD_SERVERS = [
+  { id: 'srv-1', name: 'Creed HQ', members: '12,480', channel: '#general', fightChannel: '#fight-pit', sanity: 11, latency: '34ms' },
+  { id: 'srv-2', name: 'Midnight Gamers', members: '4,890', channel: '#ranked-copium', fightChannel: '#bot-brawl', sanity: 14, latency: '41ms' },
+  { id: 'srv-3', name: 'Code Hangout', members: '1,920', channel: '#production-fire', fightChannel: '#hr-review', sanity: 18, latency: '29ms' },
+];
+
+export const DASHBOARD_VOLUME_SERIES = {
+  '1H': [
+    { label: '00m', total: 42, bot: 'public-enemy' },
+    { label: '10m', total: 68, bot: 'hard-truth' },
+    { label: '20m', total: 55, bot: 'lost-cause' },
+    { label: '30m', total: 91, bot: 'public-enemy' },
+    { label: '40m', total: 48, bot: 'standard-issue' },
+    { label: '50m', total: 76, bot: 'hard-truth' },
+    { label: 'Now', total: 88, bot: 'public-enemy' },
+  ],
+  '24H': [
+    { label: '00:00', total: 38, bot: 'lost-cause' },
+    { label: '04:00', total: 74, bot: 'hard-truth' },
+    { label: '08:00', total: 62, bot: 'standard-issue' },
+    { label: '12:00', total: 85, bot: 'public-enemy' },
+    { label: '16:00', total: 94, bot: 'public-enemy' },
+    { label: '20:00', total: 79, bot: 'hard-truth' },
+    { label: '23:59', total: 66, bot: 'lost-cause' },
+  ],
+  '7D': [
+    { label: 'Mon', total: 64, bot: 'standard-issue' },
+    { label: 'Tue', total: 72, bot: 'public-enemy' },
+    { label: 'Wed', total: 86, bot: 'hard-truth' },
+    { label: 'Thu', total: 58, bot: 'lost-cause' },
+    { label: 'Fri', total: 96, bot: 'public-enemy' },
+    { label: 'Sat', total: 100, bot: 'hard-truth' },
+    { label: 'Sun', total: 81, bot: 'lost-cause' },
+  ],
+  '30D': [
+    { label: 'Wk 1', total: 54, bot: 'public-enemy' },
+    { label: 'Wk 2', total: 71, bot: 'hard-truth' },
+    { label: 'Wk 3', total: 89, bot: 'public-enemy' },
+    { label: 'Wk 4', total: 97, bot: 'standard-issue' },
+  ],
+};

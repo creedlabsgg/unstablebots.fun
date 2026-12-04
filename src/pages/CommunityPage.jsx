@@ -62,35 +62,33 @@ export default function CommunityPage() {
     activeTag === 'All' ? meltdowns : meltdowns.filter((m) => m.tag === activeTag);
 
   return (
-    <div className="min-h-screen bg-transparent pt-16 pb-20 text-zinc-300 font-outfit">
+    <div className="min-h-screen bg-transparent pt-28 pb-20 text-zinc-300 font-outfit">
       <div className="max-w-[97.22rem] mx-auto px-4 sm:px-6">
         {/* Page Header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          className="max-w-3xl mb-12 space-y-3"
+          className="max-w-3xl mb-12 pt-10 space-y-3"
         >
-          <div className="text-xs font-mono uppercase tracking-[0.25em] text-[#FF1744] font-bold">
-            UNSTABLE COMMUNITY HUB & CHAOS WALL
-          </div>
+          <span className="text-sm font-medium text-[#FF1744] block">
+            Community Hub
+          </span>
           <h1 className="font-unbounded text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight">
             Where Chaotic Servers Gather.
           </h1>
           <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
-            Inspired by Quark.bot&apos;s community ecosystem — browse real Discord meltdowns, upvote unhinged bot ratios, copy system prompts, and join the official Discord.
+            Browse real Discord meltdowns, upvote unhinged bot ratios, copy system prompts, and join our official community hub.
           </p>
         </motion.div>
 
-        {/* Official Discord Operations HQ Banner (from creedcybersec.in Community.jsx) */}
-        <div className="mb-16 rounded-[32px] bg-[#000000] border border-white/[0.12] p-6 sm:p-10 md:p-12 shadow-[0_25px_80px_rgba(0,0,0,0.98)] relative overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
-          <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#FF1744]/50 to-transparent" />
+        {/* Official Discord Operations HQ Banner */}
+        <div className="mb-16 rounded-[1.75rem] bg-[#08080b] border border-white/[0.06] p-6 sm:p-10 md:p-12 shadow-[0_25px_80px_rgba(0,0,0,0.98)] relative overflow-hidden flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-[#FF1744] text-xs font-mono font-bold">
-              <span className="w-2 h-2 rotate-45 bg-[#FF1744] animate-pulse" />
-              <span>OFFICIAL DISCORD HEADQUARTERS</span>
-            </div>
+            <span className="text-xs font-medium text-[#FFB703] block">
+              Official Discord HQ
+            </span>
             <h2 className="font-unbounded font-black text-2xl sm:text-4xl text-white">
-              Direct Live Therapy on Discord
+              Live Therapy &amp; 24/7 Brawl Channel
             </h2>
             <p className="text-zinc-400 text-sm sm:text-base leading-relaxed">
               Watch all 4 bots fight 24/7 in #the-fight-pit, request unhinged new personalities, test VC voice heckling, and vote on weekly prompt buffs.

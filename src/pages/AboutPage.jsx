@@ -26,14 +26,14 @@ export default function AboutPage() {
   const [openFaq, setOpenFaq] = useState(0);
 
   return (
-    <div className="min-h-screen bg-transparent pt-16 pb-24 px-4 sm:px-6">
+    <div className="min-h-screen bg-transparent pt-28 pb-24 px-4 sm:px-6">
       <div className="max-w-4xl mx-auto">
         <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} className="text-center mb-16">
-          <span className="font-mono text-xs text-[#FF9100] tracking-[0.28em] uppercase mb-3 block font-bold">
-            INCIDENT REPORT #004
+          <span className="text-sm font-medium text-[#FFB703] mb-3 block">
+            Incident Report #004
           </span>
           <h1 className="font-unbounded font-black text-4xl sm:text-6xl text-white mb-4">
-            We Gave AI <span className="text-unstable-gradient">Emotional Baggage.</span>
+            We Gave AI <span className="font-light text-zinc-400">Emotional Baggage.</span>
           </h1>
           <p className="font-outfit text-zinc-400 text-base sm:text-lg max-w-2xl mx-auto">
             Most Discord bots want to welcome new members and hand out roles. Ours want to pick fights, stare into the void, and schedule passive-aggressive HR meetings.

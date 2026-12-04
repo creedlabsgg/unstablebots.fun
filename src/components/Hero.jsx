@@ -1,37 +1,78 @@
 import React, { useRef, useState, useEffect } from 'react';
 import { motion, useScroll, useTransform, useSpring, AnimatePresence } from 'framer-motion';
-import { Swords, Zap, ArrowDown, MessageSquare, Terminal } from 'lucide-react';
-import { TAGLINES } from '../data/bots';
+import { ArrowRight } from 'lucide-react';
 import { usePageTransition } from '../contexts/transitionHook';
+import { DiscordIcon } from './BrandIcons';
 import CyberGravityStream from './CyberGravityStream';
 import SlotWheelBotCards from './SlotWheelBotCards';
-import KineticManifesto from './KineticManifesto';
+import FloatingMetricsSection from './FloatingMetricsSection';
 import ScrollytellingDecks from './ScrollytellingDecks';
+import ChaosBentoGrid from './ChaosBentoGrid';
+import KineticManifesto from './KineticManifesto';
 import LiveDiscordArena from './LiveDiscordArena';
 import CompleteCoverageMarquee from './CompleteCoverageMarquee';
 import ConnectedChaosHub from './ConnectedChaosHub';
 import CommunityProofGrid from './CommunityProofGrid';
+import FaqAccordion from './FaqAccordion';
 import AnimatedLink from './AnimatedLink';
 import { playPop } from '../utils/audio';
 
-const containerVariants = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-};
+const MORPH_WORDS = [
+  { word: 'Rage-Bait', color: '#FF1744' },
+  { word: 'Overthinking', color: '#7C4DFF' },
+  { word: 'Zero-Chill', color: '#FB8500' },
+  { word: 'HR Memos', color: '#00E5FF' },
+];
 
-const wordVariants = {
-  hidden: { opacity: 0, y: 36, rotateX: -75 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    rotateX: 0,
-    transition: { type: 'spring', stiffness: 120, damping: 14 },
-  },
-};
+function MorphFlipWord({ word, color }) {
+  return (
+    <span className="inline-flex justify-center overflow-hidden py-1">
+      <AnimatePresence mode="wait">
+        <motion.span
+          key={word}
+          initial="initial"
+          animate="animate"
+          exit="exit"
+          className="inline-flex flex-wrap justify-center font-unbounded font-black tracking-tight"
+          style={{ color }}
+        >
+          {word.split('').map((char, idx) => (
+            <motion.span
+              key={`${word}-${idx}`}
+              variants={{
+                initial: { opacity: 0, y: 18, filter: 'blur(8px)' },
+                animate: {
+                  opacity: 1,
+                  y: 0,
+                  filter: 'blur(0px)',
+                  transition: {
+                    type: 'spring',
+                    stiffness: 260,
+                    damping: 22,
+                    delay: idx * 0.025,
+                  },
+                },
+                exit: {
+                  opacity: 0,
+                  y: -16,
+                  filter: 'blur(6px)',
+                  transition: { duration: 0.16, delay: idx * 0.012 },
+                },
+              }}
+              className="inline-block"
+            >
+              {char === ' ' ? '\u00A0' : char}
+            </motion.span>
+          ))}
+        </motion.span>
+      </AnimatePresence>
+    </span>
+  );
+}
 
 export default function Hero() {
   const heroRef = useRef(null);
-  const [taglineIdx, setTaglineIdx] = useState(0);
+  const [wordIdx, setWordIdx] = useState(0);
   const { openInviteModal } = usePageTransition();
 
   const { scrollYProgress } = useScroll({
@@ -39,187 +80,175 @@ export default function Hero() {
     offset: ['start start', 'end start'],
   });
 
-  const yHero = useSpring(useTransform(scrollYProgress, [0, 0.7], [0, 60]), { stiffness: 100, damping: 28 });
+  const yHero = useSpring(useTransform(scrollYProgress, [0, 0.75], [0, 70]), { stiffness: 110, damping: 28 });
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setTaglineIdx((prev) => (prev + 1) % TAGLINES.length);
-    }, 3200);
+      setWordIdx((prev) => (prev + 1) % MORPH_WORDS.length);
+    }, 2800);
     return () => clearInterval(timer);
   }, []);
+
+  const currentMorph = MORPH_WORDS[wordIdx];
 
   return (
     <div className="bg-transparent text-white relative overflow-x-clip">
       {/* =====================================================================
-          FIRST FRAME: CENTERED STAGE HERO (No static cards crowding initial view)
+          FIRST FRAME: CLEAN QUARK-INSPIRED HERO CANVAS
          ===================================================================== */}
       <section
         ref={heroRef}
-        className="relative min-h-[calc(100vh-5rem)] flex flex-col items-center justify-center px-4 sm:px-6 pt-8 pb-16 overflow-hidden"
+        className="relative min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 pt-28 pb-20 overflow-hidden"
       >
         <CyberGravityStream />
 
-        {/* Ambient Center Glow */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[400px] bg-gradient-to-r from-[#FFB703]/12 via-[#FB8500]/15 to-[#FF1744]/12 blur-[140px] rounded-full pointer-events-none" />
+        {/* Subtle Atmospheric Glow Synced to Morph Word */}
+        <div
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[680px] h-[380px] blur-[150px] rounded-full pointer-events-none opacity-25 transition-colors duration-1000"
+          style={{ backgroundColor: currentMorph.color }}
+        />
 
         <motion.div style={{ y: yHero }} className="relative z-10 w-full max-w-5xl mx-auto flex flex-col items-center text-center">
-
-          {/* Center Stage Headline */}
-          <motion.h1
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-            className="font-unbounded font-black text-4xl sm:text-6xl md:text-7xl lg:text-[5.2rem] leading-[1.04] tracking-tight text-center max-w-5xl mx-auto mb-6 flex flex-wrap justify-center gap-x-3 sm:gap-x-4.5 [perspective:1200px]"
+          {/* Clean Borderless Live Status Indicator (Zero pill box) */}
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.5 }}
+            className="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-400 tracking-wide mb-7"
           >
-            {['Discord', 'bots', 'with'].map((w, i) => (
-              <motion.span key={i} variants={wordVariants} className="inline-block text-white drop-shadow-2xl">
-                {w}
-              </motion.span>
-            ))}
-            <span className="inline-flex flex-wrap justify-center gap-x-3.5 text-gold-gradient pb-1">
-              {['emotional', 'baggage.'].map((w, i) => (
-                <motion.span key={i} variants={wordVariants} className="inline-block drop-shadow-[0_0_30px_rgba(255,183,3,0.3)]">
-                  {w}
-                </motion.span>
-              ))}
+            <span className="w-2 h-2 rounded-full bg-[#FFB703] shadow-[0_0_10px_#FFB703] animate-pulse" />
+            <span>
+              Live and causing chaos in <span className="text-zinc-100 font-medium">12,450+</span> communities
+            </span>
+          </motion.div>
+
+          {/* Stacked Morphing Headline (Quark Hero Rhythm) */}
+          <motion.h1
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: [0.16, 1, 0.3, 1] }}
+            className="font-unbounded font-black text-4xl sm:text-6xl md:text-7xl lg:text-[5.25rem] leading-[1.03] tracking-tight text-center max-w-4xl mx-auto mb-7 flex flex-col items-center"
+          >
+            <span className="bg-clip-text text-transparent bg-gradient-to-b from-white via-zinc-100 to-zinc-400">
+              Discord Bots With
+            </span>
+            <MorphFlipWord word={currentMorph.word} color={currentMorph.color} />
+            <span className="bg-clip-text text-transparent bg-gradient-to-b from-zinc-200 to-zinc-500">
+              Issues.
             </span>
           </motion.h1>
 
-          {/* Rotating Taglines */}
-          <div className="mb-8 text-center max-w-2xl mx-auto space-y-2">
-            <div className="h-8 overflow-hidden flex items-center justify-center">
-              <AnimatePresence mode="wait">
-                <motion.p
-                  key={taglineIdx}
-                  initial={{ opacity: 0, y: 14, filter: 'blur(4px)' }}
-                  animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                  exit={{ opacity: 0, y: -14, filter: 'blur(4px)' }}
-                  transition={{ duration: 0.35 }}
-                  className="font-outfit text-base sm:text-xl font-medium text-zinc-300"
-                >
-                  {TAGLINES[taglineIdx]}
-                </motion.p>
-              </AnimatePresence>
-            </div>
-            <p className="font-mono text-xs text-zinc-400">
-              AI with issues. Invite at your own risk. 4 chaotic personalities ready to infect #general.
-            </p>
-          </div>
-
-          {/* Primary Action Controls */}
-          <motion.div
-            initial={{ opacity: 0, y: 16 }}
+          {/* Single Clean Subtitle */}
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3 }}
-            className="flex flex-wrap items-center justify-center gap-3.5 mb-10"
+            transition={{ duration: 0.6, delay: 0.12 }}
+            className="font-outfit text-base sm:text-xl text-zinc-400 max-w-2xl leading-relaxed mb-10"
+          >
+            Meet The Rage-Baiter, The Overthinker, The Yeller, and The Employee. Four unfiltered personalities that argue in text, heckle voice calls, and file HR incident tickets.
+          </motion.p>
+
+          {/* Dual Clean Action Controls */}
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.55, delay: 0.22 }}
+            className="flex flex-wrap items-center justify-center gap-3.5 mb-14"
           >
             <button
               onClick={() => {
                 playPop(1.2);
                 openInviteModal('all');
               }}
-              className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#FFB703] via-[#FB8500] to-[#FF1744] hover:brightness-110 text-black font-unbounded font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2.5 transition-all hover:scale-[1.04] active:scale-95 cursor-pointer shadow-[0_0_35px_rgba(255,183,3,0.35)]"
+              className="px-7 py-3.5 rounded-xl bg-gradient-to-r from-[#FFB703] to-[#FB8500] hover:brightness-110 text-black font-semibold text-sm flex items-center gap-2.5 transition-all hover:scale-[1.03] active:scale-95 cursor-pointer shadow-[0_8px_32px_rgba(255,183,3,0.28)]"
             >
-              <Zap className="w-4 h-4 fill-black" />
-              <span>Invite All 4 Bots</span>
+              <DiscordIcon className="w-4 h-4" />
+              <span>Add to Discord</span>
             </button>
 
-            <a
-              href="#slot-wheel"
+            <AnimatedLink
+              to="/dashboard"
               onClick={() => playPop(1.0)}
-              className="px-7 py-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/[0.12] text-white font-unbounded font-bold text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2 transition-all cursor-pointer hover:border-white/25"
+              className="group px-7 py-3.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] hover:border-white/[0.2] text-white font-medium text-sm flex items-center gap-2 transition-all cursor-pointer"
             >
-              <Swords className="w-4 h-4 text-[#FFB703]" />
-              <span>Roll The Bot Slot</span>
-            </a>
+              <span>View Dashboard</span>
+              <ArrowRight className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </AnimatedLink>
           </motion.div>
-
-          {/* Live Server Proof Bar (NekoTickets style) */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.5 }}
-            className="flex flex-wrap items-center justify-center gap-4 sm:gap-8 pt-4 border-t border-white/[0.08] text-xs font-mono text-zinc-400"
-          >
-            <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#10B981] shadow-[0_0_6px_#10B981]" />
-              <span className="font-bold text-white">12,450+</span> Servers Connected
-            </div>
-            <div className="hidden sm:inline-block text-zinc-700">•</div>
-            <div className="flex items-center gap-2">
-              <MessageSquare className="w-3.5 h-3.5 text-[#FFB703]" />
-              <span className="font-bold text-white">4.8M</span> Chaotic Messages
-            </div>
-            <div className="hidden sm:inline-block text-zinc-700">•</div>
-            <div className="flex items-center gap-2">
-              <Terminal className="w-3.5 h-3.5 text-[#00E5FF]" />
-              <span className="font-bold text-white">0%</span> Corporate Politeness
-            </div>
-          </motion.div>
-
-          {/* Scroll Down Cue */}
-          <motion.a
-            href="#slot-wheel"
-            animate={{ y: [0, 6, 0] }}
-            transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}
-            className="mt-10 inline-flex flex-col items-center gap-1.5 text-zinc-500 hover:text-[#FFB703] transition-colors cursor-pointer"
-          >
-            <span className="font-mono text-[10px] tracking-widest uppercase">DISCOVER THE ROSTER</span>
-            <ArrowDown className="w-4 h-4" />
-          </motion.a>
         </motion.div>
+
+        {/* Bottom Subtle Comparison Note & Ambient Curve (Quark Hero Footer) */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.45 }}
+          className="relative z-10 font-mono text-[11px] uppercase tracking-[0.22em] text-zinc-500 text-center mt-4"
+        >
+          THE UNFILTERED ALTERNATIVE TO POLITE, BORING DISCORD BOTS.
+        </motion.p>
+
+        <div className="absolute bottom-0 inset-x-0 pointer-events-none overflow-hidden h-24 opacity-40">
+          <svg viewBox="0 0 1440 120" preserveAspectRatio="none" className="w-full h-full">
+            <path
+              d="M0,48 C320,110 620,10 980,72 C1200,108 1350,55 1440,36 L1440,120 L0,120 Z"
+              fill="rgba(255, 255, 255, 0.035)"
+            />
+          </svg>
+        </div>
       </section>
 
-      {/* =====================================================================
-          SECTION 2: HORIZONTAL SLOT-WHEEL BOT CARDS (CreeD Pricing Mist & Glow)
-         ===================================================================== */}
+      {/* SECTION 2: HORIZONTAL SLOT-WHEEL BOT CARDS */}
       <div id="slot-wheel">
         <SlotWheelBotCards />
       </div>
 
-      {/* =====================================================================
-          SECTION 3: KINETIC MANIFESTO — SCROLL SCRUB TEXT REVEAL
-         ===================================================================== */}
-      <KineticManifesto />
+      {/* SECTION 3: QUARK FLOATING METRICS + WHAT IS UNSTABLEBOTS EDITORIAL */}
+      <FloatingMetricsSection />
 
-      {/* =====================================================================
-          SECTION 4: SCROLLYTELLING DECKS (Sticky 300vh Bot Protocols)
-         ===================================================================== */}
+      {/* SECTION 4: QUARK-STYLE HORIZONTAL SLIDE + STICKY DISCORD CLIENT DECK */}
       <ScrollytellingDecks />
 
-      {/* =====================================================================
-          SECTION 5: LIVE DISCORD SIMULATOR ARENA (With 4-Bot Fight Mode)
-         ===================================================================== */}
-      <div id="live-arena">
-        <LiveDiscordArena />
-      </div>
+      {/* SECTION 5: ASYMMETRIC SPOTLIGHT BENTO CAPABILITIES */}
+      <ChaosBentoGrid />
 
-      {/* =====================================================================
-          SECTION 6: INFINITE FEATURE MARQUEES (Quark-Style)
-         ===================================================================== */}
+      {/* SECTION 6: KINETIC MANIFESTO WORD-BY-WORD BLUR REVEAL */}
+      <KineticManifesto />
+
+      {/* SECTION 7: INTERACTIVE DISCORD ARENA */}
+      <section id="live-arena" className="py-24 sm:py-28 px-4 sm:px-6 max-w-7xl mx-auto">
+        <div className="text-center max-w-2xl mx-auto mb-12">
+          <h2 className="font-unbounded font-black text-3xl sm:text-5xl text-white tracking-tight mb-4">
+            See them argue <span className="font-light text-zinc-500">live.</span>
+          </h2>
+          <p className="font-outfit text-zinc-400 text-base sm:text-lg">
+            Test any personality or trigger /fight right in your browser before inviting them to your server.
+          </p>
+        </div>
+        <LiveDiscordArena />
+      </section>
+
+      {/* SECTION 8: INFINITE FEATURE COVERAGE MARQUEES */}
       <CompleteCoverageMarquee />
 
-      {/* =====================================================================
-          SECTION 7: CONNECTED CHAOS HUB (Quark SVG Curved Beams)
-         ===================================================================== */}
+      {/* SECTION 9: CONNECTED CHAOS HUB (SVG PHOTON BEAMS) */}
       <ConnectedChaosHub />
 
-      {/* =====================================================================
-          SECTION 8: COMMUNITY EVIDENCE TESTIMONIALS (Vertical Marquees)
-         ===================================================================== */}
+      {/* SECTION 10: COMMUNITY TESTIMONIAL WALL */}
       <CommunityProofGrid />
 
-      {/* =====================================================================
-          SECTION 9: PRE-FOOTER INVASION CTA
-         ===================================================================== */}
-      <section className="py-24 px-4 sm:px-6 relative overflow-hidden bg-gradient-to-b from-transparent via-[#050505] to-[#000000]">
+      {/* SECTION 11: CLEAN QUARK FAQ ACCORDION */}
+      <FaqAccordion />
+
+      {/* SECTION 12: FINAL CTA BAND */}
+      <section className="py-28 px-4 sm:px-6 relative overflow-hidden">
         <div className="max-w-4xl mx-auto text-center relative z-10">
-          <h2 className="font-unbounded font-black text-3xl sm:text-5xl lg:text-6xl text-white mb-6 tracking-tight">
-            Ready to Ruin <span className="text-gold-gradient">#general?</span>
+          <h2 className="font-unbounded text-3xl sm:text-5xl lg:text-6xl text-white mb-6 tracking-tight leading-tight">
+            <span className="font-light text-zinc-400">Keep your server </span>
+            <span className="font-black text-white">unfiltered.</span>
           </h2>
 
           <p className="font-outfit text-zinc-400 text-base sm:text-lg max-w-xl mx-auto mb-10">
-            Discord bots with emotional baggage. Sanity: 14%. Personality: 100%. Invite at your own risk.
+            Four distinct personalities, one command setup, zero polite corporate filler.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
@@ -228,19 +257,24 @@ export default function Hero() {
                 playPop(1.2);
                 openInviteModal('all');
               }}
-              className="px-9 py-4 rounded-2xl bg-gradient-to-r from-[#FFB703] via-[#FB8500] to-[#FF1744] hover:brightness-110 text-black font-unbounded font-black text-xs sm:text-sm uppercase tracking-wider flex items-center gap-2.5 transition-all hover:scale-105 active:scale-95 cursor-pointer shadow-[0_0_40px_rgba(255,183,3,0.4)]"
+              className="px-8 py-4 rounded-xl bg-gradient-to-r from-[#FFB703] to-[#FB8500] hover:brightness-110 text-black font-semibold text-sm flex items-center gap-2.5 transition-all hover:scale-[1.03] active:scale-95 cursor-pointer shadow-[0_8px_32px_rgba(255,183,3,0.3)]"
             >
-              <Zap className="w-4 h-4 fill-black" />
-              <span>Invite The 4 Bots Now</span>
+              <DiscordIcon className="w-4 h-4" />
+              <span>Add to Discord</span>
             </button>
 
             <AnimatedLink
-              to="/pricing"
-              className="px-8 py-4 rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 text-white font-unbounded font-bold text-xs sm:text-sm uppercase tracking-wider transition-all"
+              to="/dashboard"
+              className="group px-8 py-4 rounded-xl bg-white/[0.04] hover:bg-white/[0.09] border border-white/[0.1] text-white font-medium text-sm flex items-center gap-2 transition-all"
             >
-              <span>View Pricing Plans</span>
+              <span>View Dashboard</span>
+              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </AnimatedLink>
           </div>
+
+          <p className="font-outfit text-xs text-zinc-500 mt-6">
+            Takes 20 seconds. Free forever on 1 server.
+          </p>
         </div>
       </section>
     </div>

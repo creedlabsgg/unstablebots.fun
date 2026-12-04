@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion';
-import { Check, Zap, Sparkles, Flame, HelpCircle } from 'lucide-react';
+import { Check, Zap, Sparkles, HelpCircle } from 'lucide-react';
 import { usePageTransition } from '../contexts/transitionHook';
 import { playPop } from '../utils/audio';
 
@@ -62,59 +62,62 @@ export default function PricingPage() {
   const { openInviteModal } = usePageTransition();
 
   return (
-    <div className="pt-24 pb-28 px-4 sm:px-6 min-h-screen flex flex-col items-center relative overflow-hidden">
+    <div className="pt-28 pb-28 px-4 sm:px-6 min-h-screen flex flex-col items-center relative overflow-hidden">
       
       {/* Background Cyber Glow from CreeD Labs */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[450px] bg-gradient-to-r from-[#FFB703]/10 via-[#FB8500]/12 to-[#FF1744]/10 blur-[140px] rounded-full pointer-events-none" />
 
       {/* Header Section */}
       <motion.div
-        initial={{ opacity: 0, y: -30 }}
+        initial={{ opacity: 0, y: -24 }}
         animate={{ opacity: 1, y: 0 }}
-        className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 relative z-10"
+        className="text-center max-w-3xl mx-auto mb-12 sm:mb-16 relative z-10 pt-8"
       >
-        <span className="font-mono text-xs text-[#FFB703] tracking-[0.28em] uppercase mb-4 block font-bold">
-          TRANSPARENT PRICING
-        </span>
-        <h1 className="font-unbounded font-black text-4xl sm:text-6xl text-white mb-4 tracking-tight">
-          Unleash Chaos Without <span className="text-gold-gradient">Limits.</span>
+        <h1 className="font-unbounded text-4xl sm:text-6xl text-white mb-4 tracking-tight">
+          <span className="font-light text-zinc-300">Upgrade your </span>
+          <span className="font-black text-gold-gradient">chaos access.</span>
         </h1>
         <p className="font-outfit text-zinc-400 text-base sm:text-lg max-w-xl mx-auto">
-          Start 100% free with the whole crew. Upgrade for voice channel roasts, zero cooldowns, and server-wide brawl rights.
+          Start free on 1 server forever. Unlock voice channel roasts, zero cooldowns, and priority brawl routing.
         </p>
 
-        {/* Modern Segmented Toggle */}
+        {/* Clean Quark-Style Underline Switcher */}
         <div className="flex justify-center mt-10 relative z-10">
-          <div className="flex bg-[#050505] border border-white/10 p-1.5 rounded-xl relative shadow-[inset_0_2px_12px_rgba(0,0,0,0.8)]">
-            <motion.div
-              className="absolute inset-y-1.5 w-[140px] bg-gradient-to-r from-[#FFB703] to-[#FB8500] rounded-lg shadow-[0_0_25px_rgba(255,183,3,0.35)]"
-              animate={{ x: isYearly ? 140 : 0 }}
-              transition={{ type: 'spring', stiffness: 500, damping: 35 }}
-            />
+          <div className="flex items-center gap-8 border-b border-white/[0.1] pb-0">
             <button
               onClick={() => {
                 playPop(0.9);
                 setIsYearly(false);
               }}
-              className={`relative z-10 w-[140px] py-2.5 rounded-lg font-unbounded font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer ${
-                !isYearly ? 'text-black' : 'text-zinc-400 hover:text-white'
+              className={`relative pb-3 font-outfit font-semibold text-sm transition-colors cursor-pointer ${
+                !isYearly ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
               }`}
             >
               Monthly
+              {!isYearly && (
+                <motion.span
+                  layoutId="pricingUnderline"
+                  className="absolute bottom-0 inset-x-0 h-[2px] bg-[#FFB703]"
+                />
+              )}
             </button>
             <button
               onClick={() => {
                 playPop(1.1);
                 setIsYearly(true);
               }}
-              className={`relative z-10 w-[140px] py-2.5 rounded-lg font-unbounded font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer flex items-center justify-center gap-1.5 ${
-                isYearly ? 'text-black' : 'text-zinc-400 hover:text-white'
+              className={`relative pb-3 font-outfit font-semibold text-sm transition-colors cursor-pointer flex items-center gap-2 ${
+                isYearly ? 'text-white' : 'text-zinc-500 hover:text-zinc-300'
               }`}
             >
               <span>Yearly</span>
-              <span className="text-[9px] px-1.5 py-0.5 rounded bg-black/20 text-black font-mono font-bold">
-                -35%
-              </span>
+              <span className="text-[11px] font-mono text-[#10B981] font-bold">2 months free</span>
+              {isYearly && (
+                <motion.span
+                  layoutId="pricingUnderline"
+                  className="absolute bottom-0 inset-x-0 h-[2px] bg-[#FFB703]"
+                />
+              )}
             </button>
           </div>
         </div>
@@ -201,14 +204,7 @@ export default function PricingPage() {
 
         {/* Tier 2: Unstable Pro (Featured Popular Card with Molten Gold Aura) */}
         <TiltPricingCard>
-          <div className="bg-[#050505] border border-[#FFB703]/50 rounded-3xl h-full flex flex-col justify-between shadow-[0_0_40px_rgba(255,183,3,0.2)] relative group transform md:-translate-y-4 transition-all duration-300 hover:border-[#FFB703] hover:shadow-[0_0_60px_rgba(255,183,3,0.35)]">
-            
-            {/* Popular Badge Floating Upwards */}
-            <div className="absolute -top-3.5 right-6 flex items-center gap-1.5 text-[10px] font-mono font-bold tracking-widest text-black bg-gradient-to-r from-[#FFB703] to-[#FB8500] px-3 py-1 rounded-md shadow-[0_4px_20px_rgba(255,183,3,0.4)] z-20">
-              <Flame className="w-3.5 h-3.5 fill-black" />
-              <span>MOST UNHINGED</span>
-            </div>
-
+          <div className="bg-[#050505] border border-[#FFB703]/40 rounded-3xl h-full flex flex-col justify-between shadow-[0_0_40px_rgba(255,183,3,0.18)] relative group transform md:-translate-y-4 transition-all duration-300 hover:border-[#FFB703] hover:shadow-[0_0_60px_rgba(255,183,3,0.32)]">
             {/* CreeD Labs Top Ambient Gold Mist/Flame */}
             <div className="absolute inset-0 rounded-3xl overflow-hidden pointer-events-none bg-[#050505]">
               <div
@@ -258,33 +254,23 @@ export default function PricingPage() {
 
               <ul className="space-y-3.5 font-outfit text-xs sm:text-sm text-zinc-200 flex-grow">
                 <li className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#FFB703] flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 text-black" strokeWidth={3} />
-                  </div>
+                  <Check className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span className="text-white font-medium">Everything in Free Chaos</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#FFB703] flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 text-black" strokeWidth={3} />
-                  </div>
+                  <Check className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span className="text-white font-medium">All 4 bots across Unlimited Servers</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#FFB703] flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 text-black" strokeWidth={3} />
-                  </div>
+                  <Check className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span className="text-white font-medium">Live Voice Channel Roasts & Audio Synthesizer</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#FFB703] flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 text-black" strokeWidth={3} />
-                  </div>
+                  <Check className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span className="text-white font-medium">Priority Router: Zero cooldown latency</span>
                 </li>
                 <li className="flex items-center gap-3">
-                  <div className="w-5 h-5 rounded-full bg-[#FFB703] flex items-center justify-center shrink-0">
-                    <Check className="w-3.5 h-3.5 text-black" strokeWidth={3} />
-                  </div>
+                  <Check className="w-4 h-4 text-[#FFB703] shrink-0" />
                   <span className="text-white font-medium">Fight Mode Spectator Betting System</span>
                 </li>
               </ul>
