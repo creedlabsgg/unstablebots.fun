@@ -41,7 +41,7 @@ function DigitalFlame() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const px = 7;
+    const px = 5;
     const tileCols = FLAME_TILE[0].length;
     const rows = FLAME_TILE.length;
     let animId = 0;
@@ -67,12 +67,15 @@ function DigitalFlame() {
       const totalCols = Math.ceil(canvas.width / px) + 1;
 
       for (let c = 0; c < totalCols; c++) {
-        // Slow organic per-column flame lick (0, 1, or -1 row shift at tips)
-        const phase = Math.sin(tick * 0.45 + c * 0.7);
-        const tipShift = phase > 0.55 ? -1 : phase < -0.65 ? 1 : 0;
+        // Multi-frequency wave so tongues vary organically and aren't equal
+        const wave =
+          Math.sin(tick * 0.35 + c * 0.43) * 0.6 +
+          Math.sin(tick * 0.2 + c * 0.17) * 0.4;
+        const tipShift = wave > 0.45 ? -1 : wave < -0.55 ? 1 : 0;
 
         for (let r = 0; r < rows; r++) {
-          const srcRow = r - tipShift;
+          // Keep bottom 3 rows anchored so no black gaps ever appear at the bottom
+          const srcRow = r >= rows - 3 ? r : r - tipShift;
           if (srcRow < 0 || srcRow >= rows) continue;
           const ch = FLAME_TILE[srcRow][c % tileCols];
           if (ch !== '.') {
@@ -93,7 +96,7 @@ function DigitalFlame() {
   return (
     <canvas
       ref={canvasRef}
-      className="w-full h-[105px] block"
+      className="w-full h-[75px] block"
       style={{ imageRendering: 'pixelated' }}
     />
   );
