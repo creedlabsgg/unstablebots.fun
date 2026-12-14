@@ -1,30 +1,106 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 const GRAVITY_LINES = Array.from({ length: 40 }, (_, i) => ({
   id: i,
-  left: `${((i * 37 + 13) % 100)}%`,
+  left: `${(i * 37 + 13) % 100}%`,
   duration: 2 + ((i * 19) % 30) / 10,
   delay: ((i * 23) % 30) / 10,
 }));
 
-const FLAME_COLUMNS = Array.from({ length: 64 }, (_, i) => {
-  const wave = Math.sin(i * 0.55) * 0.5 + 0.5;
-  const flicker = ((i * 17 + 7) % 10) / 10;
-  const maxBlocks = Math.max(3, Math.round(3 + wave * 4 + flicker * 3));
-  return {
-    id: i,
-    maxBlocks,
-    duration: 0.45 + ((i * 13) % 7) * 0.08,
-    delay: ((i * 11) % 10) * 0.06,
-  };
-});
+function DigitalFlame() {
+  const canvasRef = useRef(null);
 
-function getBlockColor(blockIndex, totalBlocks) {
-  const ratio = blockIndex / Math.max(1, totalBlocks - 1);
-  if (ratio < 0.35) return 'bg-yellow-400 shadow-[0_0_6px_rgba(250,204,21,0.7)]';
-  if (ratio < 0.72) return 'bg-orange-500 shadow-[0_0_6px_rgba(249,115,22,0.6)]';
-  return 'bg-red-500/90 shadow-[0_0_6px_rgba(239,68,68,0.5)]';
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    const pixelSize = 8;
+    const rows = 14;
+    let cols = 0;
+    let grid = [];
+    let animId = 0;
+    let lastTime = 0;
+
+    const resize = () => {
+      cols = Math.ceil(window.innerWidth / pixelSize) + 1;
+      canvas.width = cols * pixelSize;
+      canvas.height = rows * pixelSize;
+      grid = new Uint8Array(cols * rows);
+      for (let x = 0; x < cols; x++) {
+        grid[(rows - 1) * cols + x] = 3;
+        grid[(rows - 2) * cols + x] = 3;
+      }
+    };
+
+    resize();
+    window.addEventListener('resize', resize);
+
+    const colors = [
+      null,
+      '#ff3300', // red tips & embers
+      '#ff7700', // orange mid
+      '#ffb31a', // yellow base
+    ];
+
+    const step = (time) => {
+      animId = requestAnimationFrame(step);
+      if (time - lastTime < 75) return;
+      lastTime = time;
+
+      for (let y = 0; y < rows - 2; y++) {
+        for (let x = 0; x < cols; x++) {
+          const below = grid[(y + 1) * cols + x];
+          const belowLeft = grid[(y + 1) * cols + ((x - 1 + cols) % cols)];
+          const belowRight = grid[(y + 1) * cols + ((x + 1) % cols)];
+          const avg = (below + belowLeft + belowRight) / 3;
+
+          const heightFactor = (rows - y) / rows;
+          const decay = Math.random() * (0.85 + heightFactor * 1.15);
+          let next = Math.round(avg - decay);
+
+          // Occasional detached floating pixel ember
+          if (y > 1 && y < rows - 5 && below === 0 && Math.random() < 0.012) {
+            next = 1;
+          }
+
+          grid[y * cols + x] = Math.max(0, Math.min(3, next));
+        }
+      }
+
+      // Keep bottom 2 rows hot with slight orange/yellow variation
+      for (let x = 0; x < cols; x++) {
+        grid[(rows - 1) * cols + x] = 3;
+        grid[(rows - 2) * cols + x] = Math.random() < 0.85 ? 3 : 2;
+        grid[(rows - 3) * cols + x] = Math.random() < 0.55 ? 3 : 2;
+      }
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let y = 0; y < rows; y++) {
+        for (let x = 0; x < cols; x++) {
+          const val = grid[y * cols + x];
+          if (val > 0) {
+            ctx.fillStyle = colors[val];
+            ctx.fillRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
+          }
+        }
+      }
+    };
+
+    animId = requestAnimationFrame(step);
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', resize);
+    };
+  }, []);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      className="w-full h-[112px] block"
+      style={{ imageRendering: 'pixelated' }}
+    />
+  );
 }
 
 export default function App() {
@@ -66,39 +142,17 @@ export default function App() {
         </motion.h1>
       </motion.div>
 
-      {/* Footer: Something is cooking + Digital Flame from bottom */}
-      <footer className="fixed bottom-0 inset-x-0 z-10 pointer-events-none flex flex-col items-center">
+      {/* Footer: Something is cooking + Full-width Digital Pixel Flame */}
+      <footer className="fixed bottom-0 inset-x-0 z-10 pointer-events-none flex flex-col items-center w-full">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.28 }}
-          className="mb-4 text-xl sm:text-2xl font-medium tracking-wide text-[#8a83a1] text-center select-none"
+          className="mb-1 text-xl sm:text-2xl font-medium tracking-wide text-[#8a83a1] text-center select-none"
         >
           something is cooking
         </motion.p>
-
-        <div className="w-full flex items-end justify-center gap-[2px] px-2 overflow-hidden h-12">
-          {FLAME_COLUMNS.map((col) => (
-            <motion.div
-              key={col.id}
-              className="flex flex-col-reverse gap-[2px] origin-bottom"
-              animate={{ scaleY: [0.65, 1, 0.75, 1.05, 0.7] }}
-              transition={{
-                duration: col.duration,
-                repeat: Infinity,
-                ease: 'easeInOut',
-                delay: col.delay,
-              }}
-            >
-              {Array.from({ length: col.maxBlocks }).map((_, idx) => (
-                <span
-                  key={idx}
-                  className={`block w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-[1px] ${getBlockColor(idx, col.maxBlocks)}`}
-                />
-              ))}
-            </motion.div>
-          ))}
-        </div>
+        <DigitalFlame />
       </footer>
     </main>
   );
