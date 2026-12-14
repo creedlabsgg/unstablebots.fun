@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 
 export default function App() {
   return (
-    <main className="min-h-screen w-full bg-[#000000] text-white flex items-center justify-center px-6 py-12 overflow-hidden">
+    <main className="min-h-screen w-full bg-[#000000] text-white flex flex-col items-center justify-center px-6 py-12 overflow-hidden">
       <motion.h1
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
@@ -12,6 +12,14 @@ export default function App() {
       >
         This Domain is owned by Yuvra<span className="inline-block ml-[0.06em]">j</span>.gg
       </motion.h1>
+      <motion.p
+        initial={{ opacity: 0, y: 12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.28 }}
+        className="mt-5 text-sm sm:text-base font-medium tracking-wide text-[#8a83a1] text-center select-none"
+      >
+        something is cooking
+      </motion.p>
     </main>
   );
 }
