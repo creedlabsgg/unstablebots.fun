@@ -10,7 +10,7 @@ export default function App() {
         transition={{ duration: 0.8, delay: 0.1 }}
         className="text-[clamp(3.5rem,8vw,6rem)] font-unbounded font-black text-white tracking-tighter leading-[1.08] text-center max-w-6xl mx-auto select-none"
       >
-        This Domain is owned by Yuvraj.gg
+        This Domain is owned by Yuvra<span className="inline-block ml-[0.06em]">j</span>.gg
       </motion.h1>
     </main>
   );
