@@ -8,6 +8,32 @@ const GRAVITY_LINES = Array.from({ length: 40 }, (_, i) => ({
   delay: ((i * 23) % 30) / 10,
 }));
 
+// 1:1 pixel-art flame tile (48 cols x 15 rows) matching the curved tongues & embers
+// 0 = transparent, 1 = red-orange (#ff3b14), 2 = orange (#ff7700), 3 = yellow-gold (#ffb31a)
+const FLAME_TILE = [
+  '................................................',
+  '............1..................1........1.......',
+  '....1......11.......1.........11.......11.......',
+  '...11.......1......11...1......1........11..1...',
+  '...111............111..11......11.......11.11...',
+  '..1121.....11.....121...1.....121...1...12111...',
+  '..12211...111....12211.......12211.11...12211...',
+  '.112221...121...112221..11...12221.11..112221...',
+  '.1223211.12211..1223211.121..123211121.1223211..',
+  '11233221112321.11233221112211123321122112333211.',
+  '12233322122332112233322122321223332223212333321.',
+  '223333322233332223333322233322333332333223333322',
+  '233333332333333233333332333333333333333333333332',
+  '333333333333333333333333333333333333333333333333',
+  '333333333333333333333333333333333333333333333333',
+];
+
+const PALETTE = {
+  '1': '#ff3b14',
+  '2': '#ff7700',
+  '3': '#ffb31a',
+};
+
 function DigitalFlame() {
   const canvasRef = useRef(null);
 
@@ -15,79 +41,49 @@ function DigitalFlame() {
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
-    const pixelSize = 8;
-    const rows = 14;
-    let cols = 0;
-    let grid = [];
+    const px = 7;
+    const tileCols = FLAME_TILE[0].length;
+    const rows = FLAME_TILE.length;
     let animId = 0;
+    let offset = 0;
     let lastTime = 0;
 
     const resize = () => {
-      cols = Math.ceil(window.innerWidth / pixelSize) + 1;
-      canvas.width = cols * pixelSize;
-      canvas.height = rows * pixelSize;
-      grid = new Uint8Array(cols * rows);
-      for (let x = 0; x < cols; x++) {
-        grid[(rows - 1) * cols + x] = 3;
-        grid[(rows - 2) * cols + x] = 3;
-      }
+      canvas.width = window.innerWidth;
+      canvas.height = rows * px;
     };
 
     resize();
     window.addEventListener('resize', resize);
 
-    const colors = [
-      null,
-      '#ff3300', // red tips & embers
-      '#ff7700', // orange mid
-      '#ffb31a', // yellow base
-    ];
-
-    const step = (time) => {
-      animId = requestAnimationFrame(step);
-      if (time - lastTime < 75) return;
+    const draw = (time) => {
+      animId = requestAnimationFrame(draw);
+      if (time - lastTime < 90) return;
+      const dt = lastTime ? (time - lastTime) / 1000 : 0.09;
       lastTime = time;
 
-      for (let y = 0; y < rows - 2; y++) {
-        for (let x = 0; x < cols; x++) {
-          const below = grid[(y + 1) * cols + x];
-          const belowLeft = grid[(y + 1) * cols + ((x - 1 + cols) % cols)];
-          const belowRight = grid[(y + 1) * cols + ((x + 1) % cols)];
-          const avg = (below + belowLeft + belowRight) / 3;
-
-          const heightFactor = (rows - y) / rows;
-          const decay = Math.random() * (0.85 + heightFactor * 1.15);
-          let next = Math.round(avg - decay);
-
-          // Occasional detached floating pixel ember
-          if (y > 1 && y < rows - 5 && below === 0 && Math.random() < 0.012) {
-            next = 1;
-          }
-
-          grid[y * cols + x] = Math.max(0, Math.min(3, next));
-        }
-      }
-
-      // Keep bottom 2 rows hot with slight orange/yellow variation
-      for (let x = 0; x < cols; x++) {
-        grid[(rows - 1) * cols + x] = 3;
-        grid[(rows - 2) * cols + x] = Math.random() < 0.85 ? 3 : 2;
-        grid[(rows - 3) * cols + x] = Math.random() < 0.55 ? 3 : 2;
-      }
+      // Very slow, smooth horizontal drift
+      offset = (offset + dt * 10) % (tileCols * px);
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let y = 0; y < rows; y++) {
-        for (let x = 0; x < cols; x++) {
-          const val = grid[y * cols + x];
-          if (val > 0) {
-            ctx.fillStyle = colors[val];
-            ctx.fillRect(x * pixelSize, y * pixelSize, pixelSize, pixelSize);
+
+      const totalCols = Math.ceil(canvas.width / px) + tileCols;
+      const startCol = Math.floor(offset / px);
+      const subPx = Math.floor(offset % px);
+
+      for (let r = 0; r < rows; r++) {
+        const rowStr = FLAME_TILE[r];
+        for (let c = 0; c < totalCols; c++) {
+          const ch = rowStr[(c + startCol) % tileCols];
+          if (ch !== '.') {
+            ctx.fillStyle = PALETTE[ch];
+            ctx.fillRect(c * px - subPx, r * px, px, px);
           }
         }
       }
     };
 
-    animId = requestAnimationFrame(step);
+    animId = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', resize);
@@ -97,7 +93,7 @@ function DigitalFlame() {
   return (
     <canvas
       ref={canvasRef}
-      className="w-full h-[112px] block"
+      className="w-full h-[105px] block"
       style={{ imageRendering: 'pixelated' }}
     />
   );
@@ -142,7 +138,7 @@ export default function App() {
         </motion.h1>
       </motion.div>
 
-      {/* Footer: Something is cooking + Full-width Digital Pixel Flame */}
+      {/* Footer: Something is cooking + Full-width 1:1 Pixel-Art Flame */}
       <footer className="fixed bottom-0 inset-x-0 z-10 pointer-events-none flex flex-col items-center w-full">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
