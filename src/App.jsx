@@ -45,8 +45,8 @@ function DigitalFlame() {
     const tileCols = FLAME_TILE[0].length;
     const rows = FLAME_TILE.length;
     let animId = 0;
-    let offset = 0;
     let lastTime = 0;
+    let tick = 0;
 
     const resize = () => {
       canvas.width = window.innerWidth;
@@ -58,26 +58,26 @@ function DigitalFlame() {
 
     const draw = (time) => {
       animId = requestAnimationFrame(draw);
-      if (time - lastTime < 90) return;
-      const dt = lastTime ? (time - lastTime) / 1000 : 0.09;
+      if (time - lastTime < 180) return;
       lastTime = time;
-
-      // Very slow, smooth horizontal drift
-      offset = (offset + dt * 10) % (tileCols * px);
+      tick += 1;
 
       ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-      const totalCols = Math.ceil(canvas.width / px) + tileCols;
-      const startCol = Math.floor(offset / px);
-      const subPx = Math.floor(offset % px);
+      const totalCols = Math.ceil(canvas.width / px) + 1;
 
-      for (let r = 0; r < rows; r++) {
-        const rowStr = FLAME_TILE[r];
-        for (let c = 0; c < totalCols; c++) {
-          const ch = rowStr[(c + startCol) % tileCols];
+      for (let c = 0; c < totalCols; c++) {
+        // Slow organic per-column flame lick (0, 1, or -1 row shift at tips)
+        const phase = Math.sin(tick * 0.45 + c * 0.7);
+        const tipShift = phase > 0.55 ? -1 : phase < -0.65 ? 1 : 0;
+
+        for (let r = 0; r < rows; r++) {
+          const srcRow = r - tipShift;
+          if (srcRow < 0 || srcRow >= rows) continue;
+          const ch = FLAME_TILE[srcRow][c % tileCols];
           if (ch !== '.') {
             ctx.fillStyle = PALETTE[ch];
-            ctx.fillRect(c * px - subPx, r * px, px, px);
+            ctx.fillRect(c * px, r * px, px, px);
           }
         }
       }
