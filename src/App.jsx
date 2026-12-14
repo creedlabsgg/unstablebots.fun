@@ -16,7 +16,7 @@ export default function App() {
         initial={{ opacity: 0, y: 12 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.28 }}
-        className="mt-5 text-sm sm:text-base font-medium tracking-wide text-[#8a83a1] text-center select-none"
+        className="mt-10 text-xl sm:text-2xl font-medium tracking-wide text-[#8a83a1] text-center select-none"
       >
         something is cooking
       </motion.p>
