@@ -1,73 +1,17 @@
-import React, { useEffect } from 'react';
-import { Routes, Route, useLocation } from 'react-router-dom';
-import Lenis from 'lenis';
-import { TransitionProvider } from './contexts/TransitionContext';
-import QuarkAmbientBackground from './components/QuarkAmbientBackground';
-import ScrollToTop from './components/ScrollToTop';
-import Navbar from './components/Navbar';
-import Footer from './components/Footer';
-import InviteModal from './components/InviteModal';
-import LandingPage from './pages/LandingPage';
-import BotsPage from './pages/BotsPage';
-import PlaygroundPage from './pages/PlaygroundPage';
-import CommunityPage from './pages/CommunityPage';
-import CommandsPage from './pages/CommandsPage';
-import PricingPage from './pages/PricingPage';
-import DashboardPage from './pages/DashboardPage';
-import AboutPage from './pages/AboutPage';
-import LegalPage from './pages/LegalPage';
-
-function SmoothScrollManager() {
-  const location = useLocation();
-
-  useEffect(() => {
-    const lenis = new Lenis({
-      lerp: 0.085,
-      smoothWheel: true,
-      wheelMultiplier: 1.0,
-    });
-
-    let rafId;
-    function raf(time) {
-      lenis.raf(time);
-      rafId = requestAnimationFrame(raf);
-    }
-    rafId = requestAnimationFrame(raf);
-
-    return () => {
-      cancelAnimationFrame(rafId);
-      lenis.destroy();
-    };
-  }, [location.pathname]);
-
-  return null;
-}
+import React from 'react';
+import { motion } from 'framer-motion';
 
 export default function App() {
   return (
-    <TransitionProvider>
-      <SmoothScrollManager />
-      <div className="min-h-screen flex flex-col bg-[#000000] text-white font-outfit relative selection:bg-[#FF1744] selection:text-white">
-        <QuarkAmbientBackground />
-        <ScrollToTop />
-        <Navbar />
-        <main className="flex-grow relative z-10">
-          <Routes>
-            <Route path="/" element={<LandingPage />} />
-            <Route path="/bots" element={<BotsPage />} />
-            <Route path="/arena" element={<PlaygroundPage />} />
-            <Route path="/commands" element={<CommandsPage />} />
-            <Route path="/pricing" element={<PricingPage />} />
-            <Route path="/community" element={<CommunityPage />} />
-            <Route path="/dashboard" element={<DashboardPage />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/legal" element={<LegalPage />} />
-            <Route path="*" element={<LandingPage />} />
-          </Routes>
-        </main>
-        <Footer />
-        <InviteModal />
-      </div>
-    </TransitionProvider>
+    <main className="min-h-screen w-full bg-[#000000] text-white flex items-center justify-center px-6 py-12 overflow-hidden">
+      <motion.h1
+        initial={{ opacity: 0, y: 30 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.8, delay: 0.1 }}
+        className="text-[clamp(3.5rem,8vw,6rem)] font-unbounded font-black text-white tracking-tighter leading-[1.08] text-center max-w-6xl mx-auto select-none"
+      >
+        This Domain is owned by Yuvraj.gg
+      </motion.h1>
+    </main>
   );
 }
